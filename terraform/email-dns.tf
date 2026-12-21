@@ -53,6 +53,17 @@ resource "cloudflare_dns_record" "mx" {
   priority = each.value.priority
 }
 
+resource "cloudflare_dns_record" "mx_ses" {
+  for_each = { for domain, config in local.domains : domain => config if config.ses_inbound }
+
+  zone_id  = each.value.zone_id
+  name     = "@"
+  type     = "MX"
+  ttl      = var.dns_ttl
+  content  = "inbound-smtp.${var.aws_region}.amazonaws.com"
+  priority = 10
+}
+
 # DMARC external verification records
 resource "cloudflare_dns_record" "dmarc_verification" {
   for_each = local.domains
