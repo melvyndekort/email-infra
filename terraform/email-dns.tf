@@ -10,7 +10,7 @@ resource "cloudflare_dns_record" "spf" {
 }
 
 resource "cloudflare_dns_record" "dmarc" {
-  for_each = local.domains
+  for_each = {}
 
   zone_id = each.value.zone_id
   name    = "_dmarc"
@@ -20,7 +20,7 @@ resource "cloudflare_dns_record" "dmarc" {
 }
 
 resource "cloudflare_dns_record" "dkim_policy" {
-  for_each = local.domains
+  for_each = {}
 
   zone_id = each.value.zone_id
   name    = "_domainkey"
@@ -30,7 +30,7 @@ resource "cloudflare_dns_record" "dkim_policy" {
 }
 
 resource "cloudflare_dns_record" "bimi" {
-  for_each = local.domains
+  for_each = {}
 
   zone_id = each.value.zone_id
   name    = "default._bimi"

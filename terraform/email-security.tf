@@ -11,7 +11,7 @@ resource "cloudflare_dns_record" "mta_sts" {
 
 # TLS-RPT records for all domains - self-hosted
 resource "cloudflare_dns_record" "tls_rpt" {
-  for_each = local.domains
+  for_each = {}
 
   zone_id = each.value.zone_id
   name    = "_smtp._tls"
