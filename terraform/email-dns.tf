@@ -63,13 +63,3 @@ resource "cloudflare_dns_record" "dmarc_verification" {
   ttl     = var.dns_ttl
   content = "v=DMARC1"
 }
-
-# DMARC collection subdomain
-resource "cloudflare_dns_record" "dmarc_subdomain" {
-  zone_id  = local.domains["mdekort.nl"].zone_id
-  name     = "dmarc"
-  type     = "MX"
-  ttl      = var.dns_ttl
-  content  = "inbound-smtp.${var.aws_region}.amazonaws.com"
-  priority = 10
-}

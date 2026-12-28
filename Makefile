@@ -1,4 +1,4 @@
-.PHONY: init plan apply destroy test clean install update-deps lint clean_secrets decrypt encrypt package-lambda deploy-lambda
+.PHONY: init plan apply destroy test clean install update-deps lint clean_secrets decrypt encrypt
 
 # Development setup
 install:
@@ -53,27 +53,10 @@ destroy: decrypt
 
 # Clean up generated files
 clean:
-	rm -f terraform/dmarc_processor.zip lambda.zip
 	rm -f terraform/.terraform.lock.hcl
 	rm -rf terraform/.terraform/
-	rm -rf .coverage htmlcov/ .pytest_cache/ __pycache__/ email_infra/__pycache__/ tests/__pycache__/ package/ dist/
-
-# Package lambda with dependencies
-package-lambda:
-	rm -rf package lambda.zip
-	uv build
-	uv run pip install --upgrade --platform manylinux2014_aarch64 --only-binary=":all:" -t package dist/*.whl
-	cd package && zip -qr ../lambda.zip . -x '*.pyc'
-	rm -rf package dist
-
-# Deploy lambda function
-deploy-lambda: package-lambda
-	aws lambda update-function-code --function-name dmarc-processor --zip-file fileb://lambda.zip
+	rm -rf .coverage htmlcov/ .pytest_cache/ __pycache__/ tests/__pycache__/
 
 format: install
 	@uv run ruff format .
 	@uv run ruff check --fix .
-
-package: package-lambda
-
-deploy: deploy-lambda
