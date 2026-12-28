@@ -4,23 +4,8 @@ variable "aws_region" {
 }
 
 variable "dmarc_email" {
-  description = "Email address for DMARC reports"
+  description = "Email address for DMARC reports (referenced by email-dns.tf/email-security.tf's inactive for_each={} records)"
   type        = string
-}
-
-variable "s3_bucket_name" {
-  description = "S3 bucket name for DMARC reports"
-  type        = string
-}
-
-variable "lambda_function_name" {
-  description = "Lambda function name for DMARC processing"
-  type        = string
-}
-
-variable "report_retention_days" {
-  description = "Number of days to retain DMARC reports"
-  type        = number
 }
 
 variable "dns_ttl" {
@@ -31,9 +16,4 @@ variable "dns_ttl" {
 variable "mta_sts_policy_id" {
   description = "MTA-STS policy ID for version tracking"
   type        = string
-}
-
-variable "lambda_memory_size" {
-  description = "Memory size for Lambda function"
-  type        = number
 }

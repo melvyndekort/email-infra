@@ -1,33 +1,3 @@
-output "s3_bucket_name" {
-  description = "Name of the S3 bucket storing DMARC reports"
-  value       = aws_s3_bucket.dmarc_reports.bucket
-}
-
-output "lambda_function_name" {
-  description = "Name of the Lambda function processing DMARC reports"
-  value       = aws_lambda_function.dmarc_processor.function_name
-}
-
-output "lambda_function_arn" {
-  description = "ARN of the Lambda function processing DMARC reports"
-  value       = aws_lambda_function.dmarc_processor.arn
-}
-
-output "ses_domain" {
-  description = "SES domain identity for DMARC collection"
-  value       = aws_ses_domain_identity.dmarc_reports.domain
-}
-
-output "dmarc_email" {
-  description = "Email address for DMARC reports"
-  value       = var.dmarc_email
-}
-
-output "grafana_dashboard_url" {
-  description = "URL to the Grafana dashboard"
-  value       = "https://mdekort.grafana.net"
-}
-
 output "managed_domains" {
   description = "List of domains managed by this infrastructure"
   value       = keys(local.domains)
