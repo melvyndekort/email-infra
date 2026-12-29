@@ -1,129 +1,90 @@
-# Cloudflare Email Routing Addresses
-resource "cloudflare_email_routing_address" "melvyn" {
-  account_id = data.terraform_remote_state.tf_cloudflare.outputs.cloudflare_account_id
-  email      = "melvyndekort@gmail.com"
+# Cloudflare Email Routing (addresses, catch-all, per-user rules) now lives in tf-email;
+# only the state entries are dropped here, the live routing is untouched.
+
+removed {
+  from = cloudflare_email_routing_address.melvyn
+
+  lifecycle {
+    destroy = false
+  }
 }
 
-resource "cloudflare_email_routing_address" "karin" {
-  account_id = data.terraform_remote_state.tf_cloudflare.outputs.cloudflare_account_id
-  email      = "karindemaertelaere84@gmail.com"
+removed {
+  from = cloudflare_email_routing_address.karin
+
+  lifecycle {
+    destroy = false
+  }
 }
 
-resource "cloudflare_email_routing_address" "daan" {
-  account_id = data.terraform_remote_state.tf_cloudflare.outputs.cloudflare_account_id
-  email      = "daandekort2012@gmail.com"
+removed {
+  from = cloudflare_email_routing_address.daan
+
+  lifecycle {
+    destroy = false
+  }
 }
 
-resource "cloudflare_email_routing_address" "kaya" {
-  account_id = data.terraform_remote_state.tf_cloudflare.outputs.cloudflare_account_id
-  email      = "kaya.biberovic@gmail.com"
+removed {
+  from = cloudflare_email_routing_address.kaya
+
+  lifecycle {
+    destroy = false
+  }
 }
 
-resource "cloudflare_email_routing_address" "nadia" {
-  account_id = data.terraform_remote_state.tf_cloudflare.outputs.cloudflare_account_id
-  email      = "nadia.biberovic@gmail.com"
+removed {
+  from = cloudflare_email_routing_address.nadia
+
+  lifecycle {
+    destroy = false
+  }
 }
 
-# Catch-all rules for all domains
-resource "cloudflare_email_routing_catch_all" "domains" {
-  for_each = local.domains
+removed {
+  from = cloudflare_email_routing_catch_all.domains
 
-  zone_id = each.value.zone_id
-  name    = "catch all"
-  enabled = true
-
-  matchers = [{
-    type = "all"
-  }]
-
-  actions = [{
-    type  = "forward"
-    value = [cloudflare_email_routing_address.melvyn.email]
-  }]
+  lifecycle {
+    destroy = false
+  }
 }
 
-# Specific routing rules for mdekort.nl
-resource "cloudflare_email_routing_rule" "mdekort_melvyn" {
-  zone_id = local.domains["mdekort.nl"].zone_id
-  name    = "Melvyn"
-  enabled = true
+removed {
+  from = cloudflare_email_routing_rule.mdekort_melvyn
 
-  matchers = [{
-    type  = "literal"
-    field = "to"
-    value = "melvyn@mdekort.nl"
-  }]
-
-  actions = [{
-    type  = "forward"
-    value = [cloudflare_email_routing_address.melvyn.email]
-  }]
+  lifecycle {
+    destroy = false
+  }
 }
 
-resource "cloudflare_email_routing_rule" "mdekort_karin" {
-  zone_id = local.domains["mdekort.nl"].zone_id
-  name    = "Karin"
-  enabled = true
+removed {
+  from = cloudflare_email_routing_rule.mdekort_karin
 
-  matchers = [{
-    type  = "literal"
-    field = "to"
-    value = "karin@mdekort.nl"
-  }]
-
-  actions = [{
-    type  = "forward"
-    value = [cloudflare_email_routing_address.karin.email]
-  }]
+  lifecycle {
+    destroy = false
+  }
 }
 
-resource "cloudflare_email_routing_rule" "mdekort_daan" {
-  zone_id = local.domains["mdekort.nl"].zone_id
-  name    = "Daan"
-  enabled = true
+removed {
+  from = cloudflare_email_routing_rule.mdekort_daan
 
-  matchers = [{
-    type  = "literal"
-    field = "to"
-    value = "daan@mdekort.nl"
-  }]
-
-  actions = [{
-    type  = "forward"
-    value = [cloudflare_email_routing_address.daan.email]
-  }]
+  lifecycle {
+    destroy = false
+  }
 }
 
-resource "cloudflare_email_routing_rule" "mdekort_kaya" {
-  zone_id = local.domains["mdekort.nl"].zone_id
-  name    = "Kaya"
-  enabled = true
+removed {
+  from = cloudflare_email_routing_rule.mdekort_kaya
 
-  matchers = [{
-    type  = "literal"
-    field = "to"
-    value = "kaya@mdekort.nl"
-  }]
-
-  actions = [{
-    type  = "forward"
-    value = [cloudflare_email_routing_address.kaya.email]
-  }]
+  lifecycle {
+    destroy = false
+  }
 }
 
-resource "cloudflare_email_routing_rule" "mdekort_nadia" {
-  zone_id = local.domains["mdekort.nl"].zone_id
-  name    = "Nadia"
-  enabled = true
+removed {
+  from = cloudflare_email_routing_rule.mdekort_nadia
 
-  matchers = [{
-    type  = "literal"
-    field = "to"
-    value = "nadia@mdekort.nl"
-  }]
-
-  actions = [{
-    type  = "forward"
-    value = [cloudflare_email_routing_address.nadia.email]
-  }]
+  lifecycle {
+    destroy = false
+  }
 }
