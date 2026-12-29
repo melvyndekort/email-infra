@@ -1,4 +1,4 @@
-# Email DNS records for all domains
+# mdekort.nl inbound/SPF records that change with the cutover (cutover plan §4.3, §4.4).
 resource "cloudflare_dns_record" "spf" {
   for_each = local.domains
 
@@ -7,36 +7,6 @@ resource "cloudflare_dns_record" "spf" {
   type    = "TXT"
   ttl     = var.dns_ttl
   content = "v=spf1 include:_spf.mx.cloudflare.net include:amazonses.com ~all"
-}
-
-resource "cloudflare_dns_record" "dmarc" {
-  for_each = {}
-
-  zone_id = each.value.zone_id
-  name    = "_dmarc"
-  type    = "TXT"
-  ttl     = var.dns_ttl
-  content = "v=DMARC1;p=reject;rua=mailto:${var.dmarc_email};ruf=mailto:${var.dmarc_email};fo=1"
-}
-
-resource "cloudflare_dns_record" "dkim_policy" {
-  for_each = {}
-
-  zone_id = each.value.zone_id
-  name    = "_domainkey"
-  type    = "TXT"
-  ttl     = var.dns_ttl
-  content = "o=-"
-}
-
-resource "cloudflare_dns_record" "bimi" {
-  for_each = {}
-
-  zone_id = each.value.zone_id
-  name    = "default._bimi"
-  type    = "TXT"
-  ttl     = var.dns_ttl
-  content = "v=BIMI1;l=https://mta-sts.mdekort.nl/bimi-${replace(each.key, ".", "-")}.svg;a="
 }
 
 # Simplified MX records using flattened structure

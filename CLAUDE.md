@@ -4,46 +4,43 @@
 
 ## Role
 
-AWS engineer (Terraform only — no application code in this repo).
+AWS engineer (Terraform only; no application code in this repo).
 
 ## What This Does
 
-Email DNS and sending infrastructure for the family domains: SPF/MX for
-mdekort.nl, DKIM signing, SES SMTP credentials for applications (Calibre,
-Spotweb, Gmail forwarding), Cloudflare email routing, and MTA-STS policy
-hosting.
+What is left of the original email repo, all of it going away with the `mdekort.nl` cutover:
+`mdekort.nl`'s Cloudflare MX and SPF, Cloudflare Email Routing (destination addresses, catch-all and
+the five routing rules), the old SES identity with its DKIM and `mail.` MAIL FROM records, and the
+`gmail-melvyn`/`gmail-karin` SMTP users for Gmail "Send mail as".
 
-DMARC/TLS-RPT report collection and processing now lives in `tf-email`
-(migrated 2026-12-28 — it has its own SES identity, receipt rules, S3
-prefix, and a parsedmarc-based Lambda; no Grafana).
+Everything else moved to `tf-email` (DMARC/TLS-RPT collection, MTA-STS, SES verification and DKIM
+for the new identity, `test`/`sent-archive`, `bounce.` MAIL FROM, `imap`/`smtp`) or was deleted
+(Calibre and Spotweb now submit to Postfix on `compute-1`). Plan and next steps:
+`Tech/Homelab/planning/family-email-cutover.md` in the Obsidian vault.
 
 ## Repository Structure
 
-- `mta-sts/` — MTA-STS policy files (deployed to S3 via separate workflow)
-- `terraform/` — SES SMTP users, email DNS, email routing, MTA-STS
-- `Makefile` — `init`, `plan`, `apply`, `decrypt`, `encrypt`
+- `terraform/` : `email-dns.tf` (MX/SPF), `email-routing.tf`, `ses-domains.tf` (old identity),
+  `smtp-users.tf` (Gmail users), `main.tf` (domain map), `outputs.tf`
+- `Makefile` : `init`, `plan`, `apply`, `destroy`, `fmt`
+- Draft PR #36 is the cutover change; do not merge it before the cutover sequence reaches that step.
 
 ## Terraform Details
 
 - Backend: S3 key `email-infra.tfstate` in `mdekort-tfstate-075673041815`
-- Providers: AWS `~> 6.0`, Cloudflare `~> 5.0`, Archive `~> 2.0`
-- Secrets: KMS context `target=email-infra`
-- **Still in the management account.** Priority 2 subaccount migration
-  candidate — see `~/.claude/references/subaccount-migration.md`.
+- Providers: AWS `~> 6.0`, Cloudflare `~> 5.0`; no secrets file
+- **Still in the management account.** Gets destroyed and archived in phase two rather than migrated.
 
 ## CI/CD
 
-Two workflows: `terraform-pr.yml`/`terraform-apply.yml` (infra),
-`mta-sts.yml` (MTA-STS policy to S3).
+`terraform-pr.yml` / `terraform-apply.yml` (shared `gha-workflows`). No Lambda, no Python, no MTA-STS
+publishing any more.
 
 ## MCP servers
 
-This repo has a project-scoped `cloudflare` MCP server (`.mcp.json`) — see
-`~/.claude/references/mcp-catalog.md`. The `grafana` MCP server was removed
-along with the Grafana dashboard/alerting it served.
+Project-scoped `cloudflare` MCP server (`.mcp.json`); see `~/.claude/references/mcp-catalog.md`.
 
 ## Related Repositories
 
-- `~/src/melvyndekort/tf-cloudflare` — Provides Cloudflare API tokens and email for DNS management
-- `~/src/melvyndekort/tf-aws` — SES configuration and account info
-- `~/src/melvyndekort/tf-email` — DMARC/TLS-RPT report collection and processing (migrated here)
+- `tf-cloudflare` : Cloudflare credentials and zone ids
+- `tf-email` : the new email platform and everything migrated out of this repo
