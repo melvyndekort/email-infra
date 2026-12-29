@@ -46,35 +46,11 @@ resource "aws_iam_access_key" "gmail_karin" {
   user = aws_iam_user.gmail_karin.name
 }
 
-# Calibre
-resource "aws_iam_user" "calibre" {
-  name = "calibre"
-  path = "/ses/"
-}
-
-resource "aws_iam_access_key" "calibre" {
-  user = aws_iam_user.calibre.name
-}
-
-# Spotweb
-resource "aws_iam_user" "spotweb" {
-  name = "spotweb"
-  path = "/ses/"
-}
-
-resource "aws_iam_access_key" "spotweb" {
-  user = aws_iam_user.spotweb.name
-}
-
-
-
 resource "aws_iam_group_membership" "sendmail" {
   name  = "sendmail"
   group = aws_iam_group.sendmail.name
   users = [
     aws_iam_user.gmail_melvyn.name,
     aws_iam_user.gmail_karin.name,
-    aws_iam_user.calibre.name,
-    aws_iam_user.spotweb.name,
   ]
 }

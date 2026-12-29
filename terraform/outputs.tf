@@ -25,27 +25,3 @@ output "gmail_karin_password" {
   value       = aws_iam_access_key.gmail_karin.ses_smtp_password_v4
   sensitive   = true
 }
-
-output "calibre_user" {
-  description = "Calibre SMTP username"
-  value       = aws_iam_access_key.calibre.id
-}
-
-output "calibre_password" {
-  description = "Calibre SMTP password"
-  value       = aws_iam_access_key.calibre.ses_smtp_password_v4
-  sensitive   = true
-}
-
-output "spotweb_user" {
-  description = "Spotweb SMTP username"
-  value       = aws_iam_access_key.spotweb.id
-}
-
-output "spotweb_password" {
-  description = "Spotweb SMTP password"
-  value       = aws_iam_access_key.spotweb.ses_smtp_password_v4
-  sensitive   = true
-}
-
-
