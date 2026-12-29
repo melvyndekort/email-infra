@@ -12,8 +12,3 @@ variable "dns_ttl" {
   description = "TTL for DNS records"
   type        = number
 }
-
-variable "mta_sts_policy_id" {
-  description = "MTA-STS policy ID for version tracking"
-  type        = string
-}

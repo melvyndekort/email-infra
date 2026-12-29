@@ -53,13 +53,3 @@ resource "cloudflare_dns_record" "mx" {
   priority = each.value.priority
 }
 
-# DMARC external verification records
-resource "cloudflare_dns_record" "dmarc_verification" {
-  for_each = local.domains
-
-  zone_id = local.domains["mdekort.nl"].zone_id
-  name    = "${each.key}._report._dmarc"
-  type    = "TXT"
-  ttl     = var.dns_ttl
-  content = "v=DMARC1"
-}
