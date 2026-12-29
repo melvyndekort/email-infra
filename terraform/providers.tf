@@ -18,14 +18,6 @@ terraform {
       source  = "cloudflare/cloudflare"
       version = "~> 5.0"
     }
-    archive = {
-      source  = "hashicorp/archive"
-      version = "~> 2.0"
-    }
-    grafana = {
-      source  = "grafana/grafana"
-      version = "~> 5.2"
-    }
   }
 }
 
@@ -36,9 +28,4 @@ provider "aws" {
 provider "cloudflare" {
   email   = data.terraform_remote_state.tf_cloudflare.outputs.cloudflare_email
   api_key = data.terraform_remote_state.tf_cloudflare.outputs.cloudflare_api_key
-}
-
-provider "grafana" {
-  url  = data.terraform_remote_state.tf_grafana.outputs.grafana_url
-  auth = data.terraform_remote_state.tf_grafana.outputs.email_infra_token
 }
