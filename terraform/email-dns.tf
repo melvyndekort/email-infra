@@ -39,17 +39,16 @@ resource "cloudflare_dns_record" "bimi" {
   content = "v=BIMI1;l=https://mta-sts.mdekort.nl/bimi-${replace(each.key, ".", "-")}.svg;a="
 }
 
-# Simplified MX records using flattened structure
-resource "cloudflare_dns_record" "mx" {
-  for_each = {
-    for record in local.mx_records : "${record.domain}-${record.route}" => record
-  }
+# Inbound mail goes to SES (tf-email). Phase two moves this record there with
+# an import block (cutover plan §4.3).
+resource "cloudflare_dns_record" "mx_ses" {
+  for_each = local.domains
 
   zone_id  = each.value.zone_id
   name     = "@"
   type     = "MX"
   ttl      = var.dns_ttl
-  content  = each.value.content
-  priority = each.value.priority
+  content  = "inbound-smtp.${var.aws_region}.amazonaws.com"
+  priority = 10
 }
 
